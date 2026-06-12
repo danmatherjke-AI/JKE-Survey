@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKE Fire & Security — Site Survey</title>
+<style>
+:root {
+  --orange: #f26522;
+  --orange-dark: #d4541a;
+  --dark: #1c1c2e;
+  --dark-card: #252538;
+  --light: #f4f5f7;
+  --white: #ffffff;
+  --border: #e0e2e8;
+  --text: #2c2c3e;
+  --muted: #6b7080;
+  --green: #2ecc71;
+  --radius: 10px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.09);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--light);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* ---- HEADER ---- */
+header {
+  background: var(--dark);
+  color: white;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo-box {
+  width: 46px; height: 46px;
+  background: var(--orange);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1rem; letter-spacing: -1px;
+  flex-shrink: 0;
+}
+.header-text h1 { font-size: 1.05rem; font-weight: 700; }
+.header-text p { font-size: 0.72rem; color: #9ba3b8; margin-top: 1px; }
+.header-badge {
+  margin-left: auto;
+  background: rgba(242,101,34,0.18);
+  color: var(--orange);
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---- PROGRESS BAR ---- */
+.progress-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  padding: 0;
+}
+.progress-step {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-right: 1px solid var(--border);
+  cursor: default;
+  transition: all 0.2s;
+  position: relative;
+}
+.progress-step:last-child { border-right: none; }
+.progress-step .step-num {
+  display: block;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.progress-step.active { color: var(--orange); font-weight: 700; background: #fff8f5; }
+.progress-step.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 3px 3px 0 0;
+}
+.progress-step.done { color: var(--green); }
+.progress-step.done .step-num::after { content: ' ✓'; font-size: 0.8rem; }
+
+/* ---- LAYOUT ---- */
+.container {
+  max-width: 820px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+/* ---- CARD ---- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.card-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--orange);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid #fce8de;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---- FORM ELEMENTS ---- */
+.form-grid { display: grid; gap: 0.85rem; }
+.col-2 { grid-template-columns: 1fr 1fr; }
+.col-3 { grid-template-columns: 1fr 1fr 1fr; }
+.col-1 { grid-template-columns: 1fr; }
+
+.field { display: flex; flex-direction: column; gap: 0.28rem; }
+.field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.field input[type="text"],
+.field input[type="date"],
+.field select,
+.field textarea {
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: white;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(242,101,34,0.12);
+}
+.field textarea { resize: vertical; min-height: 58px; }
+.field small { font-size: 0.72rem; color: var(--muted); }
+
+/* ---- CHECKBOX TILES ---- */
+.tile-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tile {
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: all 0.15s;
+  user-select: none;
+  background: white;
+}
+.tile input { display: none; }
+.tile:has(input:checked) {
+  border-color: var(--orange);
+  background: #fff5ef;
+  color: var(--dark);
+  font-weight: 600;
+}
+.tile-icon { font-size: 1.1rem; }
+
+/* ---- TOGGLE BUTTONS ---- */
+.toggle-row { display: flex; gap: 0.4rem; }
+.tog {
+  flex: 1;
+  padding: 0.45rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-align: center;
+  transition: all 0.15s;
+  font-family: inherit;
+  font-weight: 500;
+}
+.tog.on {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: white;
+  font-weight: 700;
+}
+
+/* ---- COUNTER ---- */
+.counter { display: flex; align-items: center; gap: 0.5rem; }
+.count-btn {
+  width: 34px; height: 34px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.count-btn:hover { border-color: var(--orange); color: var(--orange); }
+.count-val {
+  min-width: 38px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+/* ---- CAMERA CARDS ---- */
+.cam-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 0.75rem; }
+.cam-card {
+  background: #fafbfc;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 0.9rem 1rem;
+}
+.cam-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.75rem;
+}
+.cam-label {
+  font-size: 0.82rem; font-weight: 800;
+  color: var(--orange); text-transform: uppercase; letter-spacing: 0.05em;
+}
+.cam-remove {
+  background: none; border: none;
+  color: #c0392b; cursor: pointer;
+  font-size: 1.1rem; padding: 0 4px;
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+.cam-remove:hover { background: #fde8e8; }
+
+/* ---- BUTTONS ---- */
+.btn {
+  padding: 0.6rem 1.3rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: all 0.15s;
+  font-family: inherit;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.btn-primary { background: var(--orange); color: white; }
+.btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(242,101,34,0.35); }
+.btn-ghost { background: white; border: 2px solid var(--orange); color: var(--orange); }
+.btn-ghost:hover { background: #fff5ef; }
+.btn-secondary { background: #6c757d; color: white; }
+.btn-secondary:hover { background: #5a6268; }
+.btn-add {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px dashed var(--orange);
+  border-radius: 8px;
+  background: #fff8f5;
+  color: var(--orange);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: inherit;
+  width: 100%;
+  justify-content: center;
+  transition: all 0.15s;
+  margin-top: 0.25rem;
+}
+.btn-add:hover { background: #fff0e8; }
+
+.nav-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 1rem; padding-top: 0.5rem;
+}
+
+/* ---- PROPOSAL ---- */
+.prop-hero {
+  background: var(--dark);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: white;
+  text-align: center;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+}
+.prop-hero .company { font-size: 1.3rem; font-weight: 800; }
+.prop-hero .tagline { color: var(--orange); font-size: 0.85rem; margin-top: 0.2rem; }
+.prop-hero .address { font-size: 0.75rem; color: #7a8299; margin-top: 0.4rem; }
+
+.prop-section {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.prop-section h3 {
+  font-size: 0.83rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--orange);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #fce8de;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.87rem;
+}
+.info-label { color: var(--muted); font-weight: 500; }
+.info-value { font-weight: 700; }
+
+.item-list { list-style: none; }
+.item-list li {
+  display: flex; align-items: flex-start; gap: 0.5rem;
+  padding: 0.38rem 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.item-list li:last-child { border-bottom: none; }
+.item-list li::before {
+  content: '✓';
+  color: var(--orange);
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.price-card {
+  background: var(--dark);
+  color: white;
+  border-radius: var(--radius);
+  padding: 1.1rem 1.4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.price-label { font-size: 0.9rem; color: #9ba3b8; }
+.price-label strong { display: block; font-size: 1.6rem; color: var(--orange); font-weight: 900; }
+.price-sub { font-size: 0.72rem; color: #6b7388; }
+
+.price-breakdown {
+  display: flex; justify-content: flex-end; gap: 2rem;
+  background: #f8f9fb;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 0.6rem 1.4rem;
+  font-size: 0.82rem;
+}
+.pb-col { display: flex; flex-direction: column; align-items: flex-end; }
+.pb-col span { color: var(--muted); }
+.pb-col strong { font-size: 0.95rem; margin-top: 1px; }
+
+.print-row {
+  display: flex; gap: 0.75rem; justify-content: center;
+  margin-top: 1.2rem; flex-wrap: wrap;
+}
+
+/* ---- SEND TO CLIENT ---- */
+.send-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 0.85rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.send-card h3 {
+  font-size: 0.83rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--orange);
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #fce8de;
+}
+.send-btns {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+}
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  border: none;
+  padding: 0.65rem 1.3rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  text-decoration: none;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.btn-whatsapp:hover { background: #1da851; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,211,102,0.35); }
+.btn-email {
+  background: #0072C6;
+  color: white;
+  border: none;
+  padding: 0.65rem 1.3rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  text-decoration: none;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.btn-email:hover { background: #005a9e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,114,198,0.35); }
+.send-note {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+
+/* ---- HIDDEN ---- */
+.hidden { display: none !important; }
+
+/* ---- DIVIDER ---- */
+.divider {
+  height: 1px; background: var(--border); margin: 0.25rem 0 0.85rem;
+}
+
+/* ---- PRINT ---- */
+@media print {
+  header, .progress-bar, .nav-row, .print-row { display: none !important; }
+  body { background: white; }
+  .container { margin: 0; padding: 0; max-width: none; }
+  .prop-hero, .price-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 560px) {
+  .col-2, .col-3 { grid-template-columns: 1fr; }
+  header { padding: 0.7rem 1rem; }
+  .header-badge { display: none; }
+  .info-grid { grid-template-columns: 110px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-box">JKE</div>
+  <div class="header-text">
+    <h1>JKE Fire &amp; Security</h1>
+    <p>Site Survey &amp; Proposal Tool — Draft v1</p>
+  </div>
+  <div class="header-badge">Survey Tool</div>
+</header>
+
+<div class="progress-bar" id="progressBar">
+  <div class="progress-step active" id="ptab-1"><span class="step-num">1</span>Survey Details</div>
+  <div class="progress-step" id="ptab-2"><span class="step-num">2</span>System Config</div>
+  <div class="progress-step" id="ptab-3"><span class="step-num">3</span>Proposal</div>
+</div>
+
+<!-- ============================================================
+     PAGE 1 — SURVEY DETAILS
+     ============================================================ -->
+<div id="page1" class="container">
+  <div class="card">
+    <div class="card-title">📋 Survey Information</div>
+    <div class="form-grid col-2">
+      <div class="field">
+        <label>Survey Date</label>
+        <input type="date" id="surveyDate">
+      </div>
+      <div class="field">
+        <label>Customer Name</label>
+        <input type="text" id="customerName" placeholder="Full name">
+      </div>
+    </div>
+    <div class="form-grid col-2" style="margin-top:0.85rem;">
+      <div class="field">
+        <label>Client Email Address</label>
+        <input type="text" id="customerEmail" placeholder="email@example.com">
+      </div>
+      <div class="field">
+        <label>Client Phone / WhatsApp</label>
+        <input type="text" id="customerPhone" placeholder="07700 000000">
+      </div>
+    </div>
+    <div style="margin-top:0.85rem;">
+      <div class="field">
+        <label>Property Address</label>
+        <textarea id="customerAddress" placeholder="Full address including postcode" rows="2"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔒 Systems Required</div>
+    <div class="tile-group">
+      <label class="tile">
+        <input type="checkbox" id="chkCCTV" onchange="onServiceChange()">
+        <span class="tile-icon">📷</span> CCTV System
+      </label>
+      <label class="tile">
+        <input type="checkbox" id="chkIntruder" onchange="onServiceChange()">
+        <span class="tile-icon">🚨</span> Intruder Alarm
+      </label>
+      <label class="tile">
+        <input type="checkbox" id="chkOther" onchange="onServiceChange()">
+        <span class="tile-icon">➕</span> Other
+      </label>
+    </div>
+    <div id="otherBlock" class="hidden" style="margin-top:0.9rem;">
+      <div class="field">
+        <label>Other — Describe Requirements</label>
+        <textarea id="otherText" placeholder="Describe any additional requirements or systems needed..." rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <div></div>
+    <button class="btn btn-primary" onclick="page1Next()">Next: Configure Systems →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 2 — SYSTEM CONFIGURATION
+     ============================================================ -->
+<div id="page2" class="container hidden">
+
+  <!-- CCTV Section -->
+  <div id="cctvBlock" class="hidden">
+    <div class="card">
+      <div class="card-title">📷 CCTV — Camera Locations</div>
+      <div class="cam-list" id="camList">
+        <p style="color:var(--muted);font-size:0.85rem;">No cameras added yet.</p>
+      </div>
+      <button class="btn-add" onclick="addCamera()">＋ Add Camera Location</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🖥️ CCTV — Recording &amp; System Options</div>
+      <div class="form-grid col-3">
+        <div class="field">
+          <label>NVR / Recorder</label>
+          <select id="nvrChannel">
+            <option value="4ch">4 Channel NVR</option>
+            <option value="8ch">8 Channel NVR</option>
+            <option value="16ch">16 Channel NVR</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Hard Drive Size</label>
+          <select id="hddSize">
+            <option value="2tb">2TB HDD</option>
+            <option value="4tb">4TB HDD</option>
+            <option value="6tb">6TB HDD</option>
+            <option value="8tb">8TB HDD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>System Tier</label>
+          <select id="cctvTier">
+            <option value="budget">Budget</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="form-grid col-2">
+        <div class="field">
+          <label>Cable Containment Required?</label>
+          <div class="toggle-row">
+            <button class="tog on" data-hid="cctvContainment" data-val="no" onclick="toggleSet(this)">No</button>
+            <button class="tog" data-hid="cctvContainment" data-val="yes" onclick="toggleSet(this)">Yes</button>
+          </div>
+          <input type="hidden" id="cctvContainment" value="no">
+        </div>
+        <div class="field">
+          <label>App Connectivity (Remote View)?</label>
+          <div class="toggle-row">
+            <button class="tog on" data-hid="cctvApp" data-val="no" onclick="toggleSet(this)">No</button>
+            <button class="tog" data-hid="cctvApp" data-val="yes" onclick="toggleSet(this)">Yes</button>
+          </div>
+          <input type="hidden" id="cctvApp" value="no">
+        </div>
+        <div class="field">
+          <label>Powerline Adapter Required?</label>
+          <div class="toggle-row">
+            <button class="tog on" data-hid="cctvPowerline" data-val="no" onclick="toggleSet(this)">No</button>
+            <button class="tog" data-hid="cctvPowerline" data-val="yes" onclick="toggleSet(this)">Yes</button>
+          </div>
+          <input type="hidden" id="cctvPowerline" value="no">
+        </div>
+        <div class="field">
+          <label>Notes</label>
+          <textarea id="cctvNotes" placeholder="Any additional CCTV notes..." rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intruder Section -->
+  <div id="intruderBlock" class="hidden">
+    <div class="card">
+      <div class="card-title">🚨 Intruder Alarm — Coverage</div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">
+        Base kit includes: alarm panel/hub, 2× PIR detectors, 1× door contact, external bell box, keypad + 2× key fobs.
+      </p>
+      <div class="form-grid col-2">
+        <div class="field">
+          <label>Downstairs rooms needing PIR detectors</label>
+          <div class="counter">
+            <button class="count-btn" onclick="counterChange('cntPIR', 2)">−</button>
+            <span class="count-val" id="cntPIR-disp">2</span>
+            <button class="count-btn" onclick="counterChange('cntPIR', 2, true)">+</button>
+            <input type="hidden" id="cntPIR" value="2">
+          </div>
+          <small>Minimum 2 — included in base kit</small>
+        </div>
+        <div class="field">
+          <label>Entrance doors needing contacts</label>
+          <div class="counter">
+            <button class="count-btn" onclick="counterChange('cntDoor', 1)">−</button>
+            <span class="count-val" id="cntDoor-disp">1</span>
+            <button class="count-btn" onclick="counterChange('cntDoor', 1, true)">+</button>
+            <input type="hidden" id="cntDoor" value="1">
+          </div>
+          <small>Minimum 1 — included in base kit</small>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="form-grid col-2">
+        <div class="field">
+          <label>Garage protection required?</label>
+          <div class="toggle-row">
+            <button class="tog on" data-hid="intGarage" data-val="no" onclick="toggleSet(this)">No</button>
+            <button class="tog" data-hid="intGarage" data-val="yes" onclick="toggleSet(this)">Yes</button>
+          </div>
+          <input type="hidden" id="intGarage" value="no">
+          <small>Adds 1× PIR detector</small>
+        </div>
+        <div class="field">
+          <label>Outbuilding protection required?</label>
+          <div class="toggle-row">
+            <button class="tog on" data-hid="intOutbuilding" data-val="no" onclick="toggleSet(this)">No</button>
+            <button class="tog" data-hid="intOutbuilding" data-val="yes" onclick="toggleSet(this)">Yes</button>
+          </div>
+          <input type="hidden" id="intOutbuilding" value="no">
+          <small>Adds 1× PIR detector</small>
+        </div>
+        <div class="field">
+          <label>Cloud / Remote Monitoring Subscription?</label>
+          <div class="toggle-row">
+            <button class="tog on" data-hid="intCloud" data-val="no" onclick="toggleSet(this)">No</button>
+            <button class="tog" data-hid="intCloud" data-val="yes" onclick="toggleSet(this)">Yes</button>
+          </div>
+          <input type="hidden" id="intCloud" value="no">
+          <small>Subscription price on application</small>
+        </div>
+        <div class="field">
+          <label>Powerline Adapter Required?</label>
+          <div class="toggle-row">
+            <button class="tog on" data-hid="intPowerline" data-val="no" onclick="toggleSet(this)">No</button>
+            <button class="tog" data-hid="intPowerline" data-val="yes" onclick="toggleSet(this)">Yes</button>
+          </div>
+          <input type="hidden" id="intPowerline" value="no">
+        </div>
+      </div>
+      <div style="margin-top:0.85rem;">
+        <div class="field">
+          <label>Notes</label>
+          <textarea id="intNotes" placeholder="Any additional intruder alarm notes..." rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-secondary" onclick="showPage(1)">← Back</button>
+    <button class="btn btn-primary" onclick="generateProposal()">Generate Proposal →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE 3 — PROPOSAL
+     ============================================================ -->
+<div id="page3" class="container hidden">
+
+  <div class="prop-hero">
+    <div class="company">JKE Fire &amp; Security</div>
+    <div class="tagline">Your peace of mind is our business</div>
+    <div class="address">The Square, Mickleover, Derby, DE3 0DD</div>
+  </div>
+
+  <div class="prop-section">
+    <h3>Client &amp; Survey Information</h3>
+    <div class="info-grid" id="propClientInfo"></div>
+  </div>
+
+  <div class="prop-section hidden" id="propCCTVSection">
+    <h3>📷 CCTV System — What's Included</h3>
+    <ul class="item-list" id="propCCTVItems"></ul>
+  </div>
+
+  <div class="prop-section hidden" id="propIntSection">
+    <h3>🚨 Intruder Alarm System — What's Included</h3>
+    <ul class="item-list" id="propIntItems"></ul>
+  </div>
+
+  <div class="prop-section hidden" id="propOtherSection">
+    <h3>➕ Additional Requirements</h3>
+    <p id="propOtherText" style="font-size:0.88rem;color:var(--muted);line-height:1.5;"></p>
+  </div>
+
+  <div style="border-radius:var(--radius);overflow:hidden;margin-top:1rem;">
+    <div class="price-card">
+      <div>
+        <div class="price-label">Total Investment</div>
+        <div class="price-label"><strong id="pIncVAT">£0.00</strong></div>
+        <div class="price-sub">Prices include VAT at 20%</div>
+      </div>
+      <div style="text-align:right;font-size:0.78rem;color:#5a6278;line-height:1.9;">
+        <div>This proposal is valid for 30 days</div>
+        <div>All works carried out by our engineers</div>
+        <div>Full commissioning &amp; handover included</div>
+      </div>
+    </div>
+    <div class="price-breakdown">
+      <div class="pb-col"><span>Ex. VAT</span><strong id="pExVAT">£0.00</strong></div>
+      <div class="pb-col"><span>VAT (20%)</span><strong id="pVAT">£0.00</strong></div>
+      <div class="pb-col"><span>Inc. VAT</span><strong id="pIncVAT2">£0.00</strong></div>
+    </div>
+  </div>
+
+  <!-- Send to Client -->
+  <div class="send-card">
+    <h3>📤 Send to Client</h3>
+    <div class="send-btns">
+      <a id="btnWhatsApp" href="#" class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Send via WhatsApp
+      </a>
+      <a id="btnEmail" href="#" class="btn-email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Send via Email
+      </a>
+    </div>
+    <p class="send-note">
+      WhatsApp opens the app / web with a pre-filled message. Email opens your mail client with the proposal ready to send.<br>
+      <span id="sendContactNote" style="color:#c0392b;font-weight:600;"></span>
+    </p>
+  </div>
+
+  <div class="print-row">
+    <button class="btn btn-secondary" onclick="showPage(2)">← Edit</button>
+    <button class="btn btn-ghost" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <button class="btn btn-primary" onclick="if(confirm('Start a new survey?'))location.reload()">＋ New Survey</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  PRICING (all costs ex-VAT at trade price)
+// ============================================================
+const MARKUP = 1.375;
+const VAT_RATE = 0.20;
+
+const COST = {
+  cam: { '8mp-hybrid': 98.40, '8mp-ir': 54.00, '4mp-hybrid': 72.00 },
+  base: 10.90,
+  nvr: { '4ch': 97.60, '8ch': 149.60, '16ch': 237.60 },
+  hdd: { '2tb': 100.00, '4tb': 130.00, '6tb': 175.00, '8tb': 220.00 },
+  cable: 78.05,
+  powerline: 50.00,
+  cctvLabour: 325.00,
+  intKit: 335.20,
+  intLabour: 150.00,
+  pir: 64.64,
+  door: 49.29
+};
+
+function sell(cost) { return cost * MARKUP; }
+function fmt(n) { return '£' + n.toFixed(2); }
+
+// ============================================================
+//  CAMERA STATE
+// ============================================================
+let cameras = [];
+let camIdSeq = 0;
+const camState = {};
+
+function addCamera() {
+  saveAllCamState();
+  const id = ++camIdSeq;
+  cameras.push(id);
+  camState[id] = { loc: '', type: '8mp-hybrid', pos: 'external', base: 'no' };
+  renderCameras();
+}
+
+function removeCamera(id) {
+  saveAllCamState();
+  cameras = cameras.filter(c => c !== id);
+  delete camState[id];
+  renderCameras();
+}
+
+function saveAllCamState() {
+  cameras.forEach(id => {
+    const loc = document.getElementById(`cl-${id}`);
+    const type = document.getElementById(`ct-${id}`);
+    const pos = document.getElementById(`cp-${id}`);
+    if (!camState[id]) camState[id] = {};
+    if (loc) camState[id].loc = loc.value;
+    if (type) camState[id].type = type.value;
+    if (pos) camState[id].pos = pos.value;
+  });
+}
+
+function setCamBase(id, val, btn) {
+  if (!camState[id]) camState[id] = {};
+  camState[id].base = val;
+  document.getElementById(`cb-${id}`).value = val;
+  btn.parentElement.querySelectorAll('.tog').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function renderCameras() {
+  const list = document.getElementById('camList');
+  if (cameras.length === 0) {
+    list.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">No cameras added yet. Use the button below to add camera locations.</p>';
+    return;
+  }
+
+  const CAM_TYPE_LABELS = {
+    '8mp-hybrid': '8MP Hybrid Light Turret',
+    '8mp-ir':     '8MP IR Turret',
+    '4mp-hybrid': '4MP Hybrid Light'
+  };
+
+  list.innerHTML = cameras.map((id, idx) => {
+    const s = camState[id] || {};
+    const isNo = (s.base || 'no') === 'no';
+    return `
+    <div class="cam-card">
+      <div class="cam-header">
+        <span class="cam-label">Camera ${idx + 1}</span>
+        <button class="cam-remove" onclick="removeCamera(${id})" title="Remove camera">✕</button>
+      </div>
+      <div class="form-grid col-1" style="margin-bottom:0.6rem;">
+        <div class="field">
+          <label>Location / Description</label>
+          <input type="text" id="cl-${id}" value="${s.loc || ''}" placeholder="e.g. Front door, driveway, rear garden...">
+        </div>
+      </div>
+      <div class="form-grid col-3">
+        <div class="field">
+          <label>Camera Type</label>
+          <select id="ct-${id}">
+            <option value="8mp-hybrid" ${s.type==='8mp-hybrid'?'selected':''}>8MP Hybrid Light</option>
+            <option value="8mp-ir" ${s.type==='8mp-ir'?'selected':''}>8MP IR Turret</option>
+            <option value="4mp-hybrid" ${s.type==='4mp-hybrid'?'selected':''}>4MP Hybrid Light</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Position</label>
+          <select id="cp-${id}">
+            <option value="external" ${(s.pos||'external')==='external'?'selected':''}>External</option>
+            <option value="internal" ${s.pos==='internal'?'selected':''}>Internal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Mount Base Required?</label>
+          <div class="toggle-row">
+            <button class="tog ${isNo?'on':''}" onclick="setCamBase(${id},'no',this)">No</button>
+            <button class="tog ${!isNo?'on':''}" onclick="setCamBase(${id},'yes',this)">Yes</button>
+          </div>
+          <input type="hidden" id="cb-${id}" value="${s.base||'no'}">
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+//  TOGGLE BUTTONS (general)
+// ============================================================
+function toggleSet(btn) {
+  const hid = btn.dataset.hid;
+  const val = btn.dataset.val;
+  document.getElementById(hid).value = val;
+  btn.parentElement.querySelectorAll('.tog').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ============================================================
+//  COUNTERS
+// ============================================================
+const counters = { cntPIR: 2, cntDoor: 1 };
+
+function counterChange(id, min, inc = false) {
+  counters[id] = Math.max(min, counters[id] + (inc ? 1 : -1));
+  document.getElementById(id).value = counters[id];
+  document.getElementById(id + '-disp').textContent = counters[id];
+}
+
+// ============================================================
+//  SERVICE TOGGLE
+// ============================================================
+function onServiceChange() {
+  document.getElementById('otherBlock').classList.toggle('hidden',
+    !document.getElementById('chkOther').checked);
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showPage(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('page' + i).classList.toggle('hidden', i !== n);
+    const tab = document.getElementById('ptab-' + i);
+    tab.classList.remove('active', 'done');
+    if (i === n) tab.classList.add('active');
+    if (i < n)  tab.classList.add('done');
+  });
+  window.scrollTo(0, 0);
+}
+
+function page1Next() {
+  if (!document.getElementById('customerName').value.trim()) {
+    alert('Please enter the customer name.'); return;
+  }
+  if (!document.getElementById('customerAddress').value.trim()) {
+    alert('Please enter the property address.'); return;
+  }
+  const hasCCTV     = document.getElementById('chkCCTV').checked;
+  const hasIntruder = document.getElementById('chkIntruder').checked;
+  const hasOther    = document.getElementById('chkOther').checked;
+  if (!hasCCTV && !hasIntruder && !hasOther) {
+    alert('Please select at least one system type.'); return;
+  }
+  document.getElementById('cctvBlock').classList.toggle('hidden', !hasCCTV);
+  document.getElementById('intruderBlock').classList.toggle('hidden', !hasIntruder);
+  if (hasCCTV && cameras.length === 0) addCamera();
+  showPage(2);
+}
+
+// ============================================================
+//  PROPOSAL GENERATION
+// ============================================================
+function generateProposal() {
+  saveAllCamState();
+
+  const hasCCTV     = document.getElementById('chkCCTV').checked;
+  const hasIntruder = document.getElementById('chkIntruder').checked;
+  const hasOther    = document.getElementById('chkOther').checked;
+
+  // Client info
+  const dateVal = document.getElementById('surveyDate').value;
+  const dateStr = dateVal
+    ? new Date(dateVal + 'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
+    : '—';
+  const name    = document.getElementById('customerName').value;
+  const address = document.getElementById('customerAddress').value;
+  const email   = document.getElementById('customerEmail').value.trim();
+  const phone   = document.getElementById('customerPhone').value.trim();
+  const systems = [hasCCTV?'CCTV':null, hasIntruder?'Intruder Alarm':null, hasOther?'Other':null].filter(Boolean).join(', ');
+
+  document.getElementById('propClientInfo').innerHTML = `
+    <div class="info-label">Survey Date</div><div class="info-value">${dateStr}</div>
+    <div class="info-label">Customer</div><div class="info-value">${name}</div>
+    <div class="info-label">Address</div><div class="info-value">${address.replace(/\n/g,'<br>')}</div>
+    ${email ? `<div class="info-label">Email</div><div class="info-value">${email}</div>` : ''}
+    ${phone ? `<div class="info-label">Phone</div><div class="info-value">${phone}</div>` : ''}
+    <div class="info-label">Systems</div><div class="info-value">${systems}</div>
+  `;
+
+  let totalSellExVAT = 0;
+
+  // ---- CCTV ----
+  if (hasCCTV) {
+    const CAM_LABELS = {
+      '8mp-hybrid': '8MP Hybrid Light Turret Camera (Dahua)',
+      '8mp-ir':     '8MP IR Turret Camera (Dahua)',
+      '4mp-hybrid': '4MP Hybrid Light Camera (Dahua)'
+    };
+    const NVR_LABELS = {
+      '4ch':  '4 Channel Dahua Pentabrid NVR — DH-XVR5104HS',
+      '8ch':  '8 Channel Dahua NVR with PoE — DHI-NVR4108HS-8P-EI',
+      '16ch': '16 Channel Dahua NVR with PoE — DHI-NVR2216-16P-I2'
+    };
+    const HDD_LABELS = {
+      '2tb':'2TB','4tb':'4TB','6tb':'6TB','8tb':'8TB'
+    };
+
+    const nvrCh      = document.getElementById('nvrChannel').value;
+    const hdd        = document.getElementById('hddSize').value;
+    const containment = document.getElementById('cctvContainment').value === 'yes';
+    const appConn    = document.getElementById('cctvApp').value === 'yes';
+    const powerline  = document.getElementById('cctvPowerline').value === 'yes';
+    const notes      = document.getElementById('cctvNotes').value.trim();
+
+    let cctvCost = 0;
+    let items = [];
+
+    cameras.forEach((id, idx) => {
+      const s = camState[id] || {};
+      const type = s.type || '8mp-hybrid';
+      const pos  = s.pos || 'external';
+      const base = s.base || 'no';
+      const loc  = s.loc ? ` — ${s.loc}` : '';
+      const posLabel = pos === 'internal' ? 'Internal' : 'External';
+      cctvCost += COST.cam[type] || 98.40;
+      items.push(`${CAM_LABELS[type]} (${posLabel})${loc}`);
+      if (base === 'yes') {
+        cctvCost += COST.base;
+        items.push(`Camera mount / junction base (Camera ${idx + 1})`);
+      }
+    });
+
+    cctvCost += COST.nvr[nvrCh];
+    items.push(NVR_LABELS[nvrCh]);
+
+    cctvCost += COST.hdd[hdd];
+    items.push(`${HDD_LABELS[hdd]} Surveillance Hard Drive`);
+
+    cctvCost += COST.cable;
+    items.push(`Cat5 cabling (305m drum)${containment ? ' with cable containment / trunking' : ''}`);
+
+    if (powerline) {
+      cctvCost += COST.powerline;
+      items.push('TP-Link Powerline Adapter Kit (TL-PA4010KIT)');
+    }
+
+    if (appConn) items.push('Remote app connectivity via Dahua DMSS / mobile app');
+
+    cctvCost += COST.cctvLabour;
+    items.push('Professional installation by JKE-certified engineer');
+    items.push('Full system commissioning, testing &amp; customer handover');
+
+    if (notes) items.push(`Survey note: ${notes}`);
+
+    totalSellExVAT += sell(cctvCost);
+
+    document.getElementById('propCCTVSection').classList.remove('hidden');
+    document.getElementById('propCCTVItems').innerHTML = items.map(i => `<li>${i}</li>`).join('');
+  } else {
+    document.getElementById('propCCTVSection').classList.add('hidden');
+  }
+
+  // ---- INTRUDER ALARM ----
+  if (hasIntruder) {
+    const numPIR   = counters.cntPIR;
+    const numDoor  = counters.cntDoor;
+    const garage   = document.getElementById('intGarage').value === 'yes';
+    const outbuild = document.getElementById('intOutbuilding').value === 'yes';
+    const cloud    = document.getElementById('intCloud').value === 'yes';
+    const powerline = document.getElementById('intPowerline').value === 'yes';
+    const notes    = document.getElementById('intNotes').value.trim();
+
+    let intCost = COST.intKit + COST.intLabour;
+    let items = [];
+
+    const extraPIR  = Math.max(0, numPIR - 2);
+    const extraDoor = Math.max(0, numDoor - 1);
+
+    items.push('Wired intruder alarm panel / control hub (Texecom)');
+    items.push('External weatherproof bell box / siren');
+    items.push('Alarm keypad + 2× remote key fobs');
+    items.push(`${numPIR}× PIR motion detector${numPIR !== 1 ? 's' : ''}${extraPIR > 0 ? ` (2 base + ${extraPIR} additional)` : ' (included in base kit)'}`);
+    items.push(`${numDoor}× door contact${numDoor !== 1 ? 's' : ''}${extraDoor > 0 ? ` (1 base + ${extraDoor} additional)` : ' (included in base kit)'}`);
+
+    intCost += extraPIR * COST.pir;
+    intCost += extraDoor * COST.door;
+
+    if (garage) {
+      intCost += COST.pir;
+      items.push('Garage PIR detector');
+    }
+    if (outbuild) {
+      intCost += COST.pir;
+      items.push('Outbuilding PIR detector');
+    }
+    if (cloud) {
+      items.push('Cloud / remote monitoring subscription (price on application)');
+    }
+    if (powerline) {
+      intCost += COST.powerline;
+      items.push('TP-Link Powerline Adapter Kit (TL-PA4010KIT)');
+    }
+
+    items.push('Professional installation by JKE-certified engineer');
+    items.push('Full system commissioning, testing &amp; customer handover');
+
+    if (notes) items.push(`Survey note: ${notes}`);
+
+    totalSellExVAT += sell(intCost);
+
+    document.getElementById('propIntSection').classList.remove('hidden');
+    document.getElementById('propIntItems').innerHTML = items.map(i => `<li>${i}</li>`).join('');
+  } else {
+    document.getElementById('propIntSection').classList.add('hidden');
+  }
+
+  // ---- OTHER ----
+  if (hasOther) {
+    const txt = document.getElementById('otherText').value.trim();
+    document.getElementById('propOtherSection').classList.remove('hidden');
+    document.getElementById('propOtherText').innerHTML = txt || '<em>To be specified — price on application</em>';
+  } else {
+    document.getElementById('propOtherSection').classList.add('hidden');
+  }
+
+  // ---- PRICES ----
+  const vatAmt = totalSellExVAT * VAT_RATE;
+  const incVAT = totalSellExVAT + vatAmt;
+
+  document.getElementById('pExVAT').textContent  = fmt(totalSellExVAT);
+  document.getElementById('pVAT').textContent    = fmt(vatAmt);
+  document.getElementById('pIncVAT').textContent = fmt(incVAT);
+  document.getElementById('pIncVAT2').textContent = fmt(incVAT);
+
+  // ---- BUILD SHARE MESSAGE ----
+  const systemLines = [];
+  if (hasCCTV) {
+    const camCount = cameras.length;
+    const nvrLabel = { '4ch':'4 Channel', '8ch':'8 Channel', '16ch':'16 Channel' }[document.getElementById('nvrChannel').value];
+    const hddLabel = { '2tb':'2TB', '4tb':'4TB', '6tb':'6TB', '8tb':'8TB' }[document.getElementById('hddSize').value];
+    systemLines.push(`📷 CCTV System\n  • ${camCount} camera${camCount!==1?'s':''}\n  • ${nvrLabel} NVR recorder\n  • ${hddLabel} hard drive\n  • Professional installation & commissioning`);
+  }
+  if (hasIntruder) {
+    const numPIR  = counters.cntPIR;
+    const numDoor = counters.cntDoor;
+    systemLines.push(`🚨 Intruder Alarm System\n  • Alarm panel, bell box, keypad & key fobs\n  • ${numPIR}× PIR detector${numPIR!==1?'s':''}\n  • ${numDoor}× door contact${numDoor!==1?'s':''}\n  • Professional installation & commissioning`);
+  }
+
+  const msgBody =
+`Hi ${name},
+
+Thank you for having us out today to survey your property at ${address.replace(/\n/g,', ')}.
+
+Following our site visit, please find your proposal summary below:
+
+${systemLines.join('\n\n')}
+
+━━━━━━━━━━━━━━━━━━━━
+Total Investment: ${fmt(incVAT)} (inc. VAT)
+Ex. VAT: ${fmt(totalSellExVAT)} | VAT: ${fmt(vatAmt)}
+━━━━━━━━━━━━━━━━━━━━
+
+This proposal is valid for 30 days from the survey date.
+
+If you have any questions or would like to go ahead, please don't hesitate to get in touch.
+
+Kind regards,
+JKE Fire & Security
+📞 enquiries@jkesecurity.co.uk
+🌐 www.jkesecurity.co.uk
+The Square, Mickleover, Derby, DE3 0DD`;
+
+  // WhatsApp
+  const waPhone = phone.replace(/\s+/g,'').replace(/^0/,'44');
+  const waBase  = waPhone ? `https://wa.me/${waPhone}` : 'https://wa.me/';
+  document.getElementById('btnWhatsApp').href = waBase + '?text=' + encodeURIComponent(msgBody);
+
+  // Email
+  const emailSubject = `Your JKE Security Proposal — ${name}`;
+  document.getElementById('btnEmail').href =
+    `mailto:${email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(msgBody)}`;
+
+  // Warn if no contact details
+  const missing = [!email && 'email', !phone && 'phone'].filter(Boolean);
+  document.getElementById('sendContactNote').textContent =
+    missing.length ? `⚠ No ${missing.join(' or ')} entered — buttons will open without a pre-filled recipient.` : '';
+
+  showPage(3);
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+document.getElementById('surveyDate').valueAsDate = new Date();
+</script>
+</body>
+</html>
